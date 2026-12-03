@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <style>
+         
+        .banner {
+    margin-top: 35px;
+    text-align: center;
+}
+
+    .banner img {
+    width: 85%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    margin: auto;
+}
+    
+        .pedido {
+    text-align: center;
+    padding: 35px;
+    margin: 30px auto;
+    background-color: #fff0f5;
+    border-radius: 15px;
+}
+
+.pedido h2 {
+    color: #b87991;
+}
+
+.pedido p {
+    color: #666;
+    font-size: 17px;
+}
+
+.boton-pedido {
+    background-color: #e8b8c8;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+     <nav class=" brown lighten-5">
+    <div class="nav-wrapper container">
+
+        <a href="index.html" class="brand-logo">Cafeteria</a>
+
+        <ul class="right">
+            <li><a href="precios.html">Menu y precios</a></li>
+            <li><a href="pedido.html">Crear pedido</a></li>
+           
+            <li><a href="lista.html">Crea tu lista de productos</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+</div>
+<div class="container">
+    <div class="banner">
+        <img src="cafeteria.webp" alt="Cafetería">
+    </div>
+</div>
+   <div class="center-align">
+            <h3>¡Bienvenido a la cafeteria escolar!</h3>
+   </div>
+   <div style="text-align: center; margin: 30px;">
+    <button onclick="crearPedido()" class="boton-pedido">
+        Crear pedido
+    </button></div>
+
+</section>
+
+<script>
+function crearPedido() {
+
+    var nombre = prompt("Ingresa tu nombre:");
+
+    if (nombre == null || nombre.trim() == "") {
+        alert("Debes ingresar tu nombre.");
+        return;
+    }
+
+    var producto = prompt(
+        "MENÚ DE PRODUCTOS\n\n" +
+        "1. Café Latte - $45\n" +
+        "2. Moka Frío - $55\n" +
+        "3. Capuchino - $48\n" +
+        "4. Frappé de Fresa - $50\n" +
+        "5. Hot Cakes - $65\n\n" +
+        "Escribe el número del producto:"
+    );
+
+    var precio = 0;
+    var nombreProducto = "";
+
+    switch (producto) {
+        case "1":
+            nombreProducto = "Café Latte";
+            precio = 45;
+            break;
+        case "2":
+            nombreProducto = "Moka Frío";
+            precio = 55;
+            break;
+        case "3":
+            nombreProducto = "Capuchino";
+            precio = 48;
+            break;
+        case "4":
+            nombreProducto = "Frappé de Fresa";
+            precio = 50;
+            break;
+        case "5":
+            nombreProducto = "Hot Cakes";
+            precio = 65;
+            break;
+        default:
+            alert("Producto no válido.");
+            return;
+    }
+
+    var cantidad = parseInt(prompt("¿Cuántas piezas deseas?"));
+
+    if (isNaN(cantidad) || cantidad <= 0) {
+        alert("Ingresa una cantidad válida.");
+        return;
+    }
+
+    var total = precio * cantidad;
+
+    alert(
+        "¡PEDIDO REALIZADO!\n\n" +
+        "Cliente: " + nombre + "\n" +
+        "Producto: " + nombreProducto + "\n" +
+        "Descripción: " + nombreProducto + "\n" +
+        "Precio: $" + precio + " MXN\n" +
+        "Cantidad: " + cantidad + "\n" +
+        "Total: $" + total + " MXN\n\n" +
+        "¡Gracias por elegir nuestra cafetería!"
+    );
+}
+</script>
+<h4>Preparación de tu pedido </h4>
+
+<h1 id="tiempo">05:00</h1>
+
+<p id="mensaje">Tu pedido está en preparación</p>
+
+<button onclick="iniciarTimer()">Iniciar</button>
+<script>
+let segundos = 300;
+let intervalo;
+
+function iniciarTimer() {
+
+    clearInterval(intervalo);
+
+    segundos = 300;
+
+    intervalo = setInterval(function() {
+
+        let minutos = Math.floor(segundos / 60);
+        let seg = segundos % 60;
+
+        document.getElementById("tiempo").textContent =
+        minutos + ":" + (seg < 10 ? "0" + seg : seg);
+
+        if (segundos <= 0) {
+            clearInterval(intervalo);
+
+            document.getElementById("mensaje").textContent =
+            "¡Tu pedido está listo! ";
+        }
+
+        segundos--;
+
+    }, 1000);
+}
+</script>
+<a class="waves-effect indigo lighten-5 btn" href="menu.html">Regresar</a>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+ <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <style>
+       .banner {
+    margin-top: 35px;
+    text-align: center;
+}
+
+    .banner img {
+    width: 85%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    margin: auto;
+}
+</style>
+
+</head>
+<body>
+    <nav class=" brown lighten-5">
+    <div class="nav-wrapper container">
+
+        <a href="index.html" class="brand-logo">Cafeteria</a>
+
+        <ul class="right">
+            <li><a href="precios.html">Menu y precios</a></li>
+            <li><a href="pedido.html">Crear pedido</a></li>
+            
+            <li><a href="lista.html">Crea tu lista de productos</a></li>
+        </ul>
+
+    </div>
+</nav>
+<div class="container">
+    <div class="banner">
+        <img src="popi.webp" alt="Cafetería">
+    </div>
+</div>
+<div class="container">
+
+        <div class="center-align">
+            <h3>¡Crea tu lista de productos!</h3>
+        </div>
+    </div>
+    <h4>Mi lista de compras </h4>
+
+<input type="text" id="producto" placeholder="Escribe un producto">
+
+<button onclick="agregarProducto()">Agregar producto</button>
+
+<ul id="lista"></ul>
+    <script>
+    function agregarProducto() {
+    let producto = document.getElementById("producto").value;
+
+    if (producto == "") {
+        alert("Escribe un producto");
+    } else {
+        let lista = document.getElementById("lista");
+
+        let elemento = document.createElement("li");
+        elemento.textContent = producto;
+
+        let boton = document.createElement("button");
+        boton.textContent = "Eliminar";
+
+        boton.onclick = function() {
+            elemento.remove();
+        };
+
+        elemento.appendChild(boton);
+        lista.appendChild(elemento);
+
+        document.getElementById("producto").value = "";
+    }
+}
+</script>
+<a class="waves-effect indigo lighten-5 btn" href="menu.html">Regresar</a>
+</body>
+</html>
